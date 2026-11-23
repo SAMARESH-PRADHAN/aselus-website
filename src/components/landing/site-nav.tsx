@@ -1,0 +1,145 @@
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { company } from "@/config/company";
+
+const links = [
+  ["Home", "home"],
+  ["About", "about"],
+  ["Products", "products"],
+  ["Incartion", "incartion"],
+  ["Mission & Vision", "mission"],
+  ["Gallery", "gallery"],
+  ["Contact", "contact"],
+] as const;
+
+export function SiteNav() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const sections = links
+      .map(([, id]) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.35, 0.6] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className={`site-nav${isScrolled ? " is-scrolled" : ""}`}>
+      <div className="nav-inner">
+        <a className="brand-mark" href="#home" onClick={closeMenu} aria-label="Aselus home">
+          <span className="brand-symbol" aria-hidden="true">A.</span>
+          <span className="brand-wordmark">
+            <strong>{company.shortName}</strong>
+            <small>ENTERPRISE PVT. LTD.</small>
+          </span>
+        </a>
+        <nav className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          {links.map(([label, id]) => (
+            <a
+              key={id}
+              className={activeSection === id ? "is-active" : ""}
+              href={`#${id}`}
+              aria-current={activeSection === id ? "location" : undefined}
+              onClick={closeMenu}
+            >
+              {label}
+            </a>
+          ))}
+          <a className="nav-store" href="#incartion" onClick={closeMenu}>
+            Explore Incartion <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </nav>
+        <Button
+          className="nav-toggle"
+          variant="ghost"
+          size="icon"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </Button>
+      </div>
+    </header>
+  );
+}
+
+export function FloatingWhatsApp() {
+  return (
+    <a
+      className="whatsapp-float"
+      href={company.socialLinks.whatsapp}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Chat with Aselus on WhatsApp at ${company.phone}`}
+      title="Chat with us"
+    >
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="23" height="23" fill="currentColor">
+        <path d="M16.02 3.2A12.65 12.65 0 0 0 5.1 22.23L3.37 28.55l6.47-1.69a12.63 12.63 0 1 0 6.18-23.66Zm0 22.98c-1.86 0-3.68-.5-5.28-1.46l-.38-.23-3.84 1 1.03-3.74-.25-.39a10.33 10.33 0 1 1 8.72 4.82Zm5.67-7.75c-.31-.16-1.85-.91-2.14-1.01-.29-.11-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.37.23-.68.08-.31-.16-1.31-.49-2.49-1.54-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.13-.64.14-.13.31-.36.47-.54.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.72-.97-2.35-.25-.62-.51-.54-.71-.55h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.37 4.75.75.32 1.34.52 1.8.66.76.24 1.45.2 1.99.12.61-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.36Z" />
+      </svg>
+    </a>
+  );
+}
+
+export function SiteFooter() {
+  const productLinks = ["Medical Uniform", "Corporate", "Hotel Uniform", "Industrial", "School Uniform", "T-Shirt", "Security Uniform"];
+  return (
+    <footer className="site-footer">
+      <div className="footer-main page-gutter section-wrap">
+        <div className="footer-about">
+          <a className="brand-mark" href="#home" aria-label="Aselus home">
+            <span className="brand-symbol" aria-hidden="true">A.</span>
+            <span className="brand-wordmark"><strong>{company.shortName}</strong><small>ENTERPRISE PVT. LTD.</small></span>
+          </a>
+          <p>Customized apparel and professional uniform solutions, thoughtfully made for teams, businesses and institutions.</p>
+        </div>
+        <div className="footer-column">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#mission">Mission &amp; Vision</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div className="footer-column">
+          <h2>Products</h2>
+          <ul>{productLinks.map((label) => <li key={label}><a href="#products">{label}</a></li>)}</ul>
+        </div>
+        <div className="footer-column">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="#incartion">Incartion Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="footer-legal page-gutter section-wrap">
+        <span>© 2026 {company.name} All Rights Reserved.</span>
+        <span>Designed &amp; Developed by <a href="#contact">Blackmoon Technology</a></span>
+      </div>
+    </footer>
+  );
+}
