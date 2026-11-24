@@ -1,0 +1,91 @@
+import { useState, type FormEvent } from "react";
+import { z } from "zod";
+import { ArrowUpRight, CheckCircle2, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Twitter } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { company } from "@/config/company";
+
+const enquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Please enter your name.").max(100, "Name must be 100 characters or fewer."),
+  phone: z.string().trim().min(8, "Enter a valid phone number.").max(20, "Phone number is too long.").regex(/^\+?[0-9 ()-]{8,20}$/, "Use digits, spaces, brackets or a leading +."),
+  email: z.string().trim().email("Enter a valid email address.").max(254, "Email address is too long."),
+  organization: z.string().trim().max(120, "Organization must be 120 characters or fewer."),
+  requirement: z.string().trim().min(1, "Choose a product requirement.").max(80, "Requirement must be 80 characters or fewer."),
+  quantity: z.string().trim().max(8, "Quantity is too long.").refine((value) => value === "" || (/^\d+$/.test(value) && Number(value) > 0), "Enter a positive whole quantity."),
+  message: z.string().trim().min(10, "Please add a little more detail (at least 10 characters).").max(2000, "Message must be 2,000 characters or fewer."),
+});
+
+type EnquiryFields = z.infer<typeof enquirySchema>;
+
+export function ContactSection() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submittedName, setSubmittedName] = useState("");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const candidate: EnquiryFields = {
+      fullName: String(formData.get("fullName") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      organization: String(formData.get("organization") ?? ""),
+      requirement: String(formData.get("requirement") ?? ""),
+      quantity: String(formData.get("quantity") ?? ""),
+      message: String(formData.get("message") ?? ""),
+    };
+    const parsed = enquirySchema.safeParse(candidate);
+    if (!parsed.success) {
+      const nextErrors: Record<string, string> = {};
+      parsed.error.issues.forEach((issue) => {
+        const field = issue.path[0];
+        if (typeof field === "string" && !nextErrors[field]) nextErrors[field] = issue.message;
+      });
+      setErrors(nextErrors);
+      setSubmittedName("");
+      return;
+    }
+    setErrors({});
+    setSubmittedName(parsed.data.fullName);
+    event.currentTarget.reset();
+  };
+
+  const fieldError = (name: string) => errors[name] ? <span className="field-error" id={`${name}-error`}>{errors[name]}</span> : null;
+
+  return (
+    <section className="contact-section page-gutter" id="contact" aria-labelledby="contact-heading">
+      <div className="section-wrap">
+        <div className="contact-heading reveal"><span className="eyebrow">Start a conversation</span><h2 className="section-heading" id="contact-heading">Let's build something <em>custom.</em></h2></div>
+        <div className="contact-grid">
+          <div className="contact-details reveal">
+            <div className="contact-detail"><span className="contact-icon"><MapPin size={18} aria-hidden="true" /></span><div><h3>Address</h3><a href="https://maps.google.com/?q=Plot+No.+192%2F944+A+Ananta+Vihar+Pokhariput+Bhubaneswar+Odisha+751020" target="_blank" rel="noreferrer">{company.address.street}<br />{company.address.city}</a></div></div>
+            <div className="contact-detail"><span className="contact-icon"><Phone size={18} aria-hidden="true" /></span><div><h3>Phone</h3><a href={company.phoneLink}>{company.phone}</a></div></div>
+            <div className="contact-detail"><span className="contact-icon"><Mail size={18} aria-hidden="true" /></span><div><h3>Email</h3><a href={`mailto:${company.email}`}>{company.email}</a></div></div>
+            <div className="contact-detail"><span className="contact-icon"><ArrowUpRight size={18} aria-hidden="true" /></span><div><h3>Managing Director &amp; Owner</h3><p>{company.ownerName}</p></div></div>
+            <div className="social-row" aria-label="Social media">
+              <a className="social-link" href={company.socialLinks.instagram} aria-label="Instagram" title="Instagram"><Instagram size={17} aria-hidden="true" /></a>
+              <a className="social-link" href={company.socialLinks.facebook} aria-label="Facebook" title="Facebook"><Facebook size={17} aria-hidden="true" /></a>
+              <a className="social-link" href={company.socialLinks.twitter} aria-label="Twitter" title="Twitter"><Twitter size={17} aria-hidden="true" /></a>
+              <a className="social-link" href={company.socialLinks.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp"><MessageCircle size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
+
+          <form className="contact-form reveal reveal-delay-1" onSubmit={handleSubmit} noValidate>
+            <div className="form-grid">
+              <div className="form-field"><label htmlFor="fullName">Full name *</label><Input id="fullName" name="fullName" autoComplete="name" maxLength={100} required aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? "fullName-error" : undefined} />{fieldError("fullName")}</div>
+              <div className="form-field"><label htmlFor="phone">Phone number *</label><Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={20} required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} />{fieldError("phone")}</div>
+              <div className="form-field"><label htmlFor="email">Email address *</label><Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />{fieldError("email")}</div>
+              <div className="form-field"><label htmlFor="organization">Company / organization</label><Input id="organization" name="organization" autoComplete="organization" maxLength={120} aria-invalid={Boolean(errors.organization)} aria-describedby={errors.organization ? "organization-error" : undefined} />{fieldError("organization")}</div>
+              <div className="form-field"><label htmlFor="requirement">Requirement *</label><select id="requirement" name="requirement" defaultValue="" required aria-invalid={Boolean(errors.requirement)} aria-describedby={errors.requirement ? "requirement-error" : undefined}><option value="" disabled>Select a product</option><option>Medical Uniform</option><option>Corporate Wear</option><option>Hotel Uniform</option><option>Industrial Uniform</option><option>School Uniform</option><option>Custom T-Shirt</option><option>Security Uniform</option><option>Other Custom Product</option></select>{fieldError("requirement")}</div>
+              <div className="form-field"><label htmlFor="quantity">Estimated quantity</label><Input id="quantity" name="quantity" type="number" min="1" max="99999999" inputMode="numeric" aria-invalid={Boolean(errors.quantity)} aria-describedby={errors.quantity ? "quantity-error" : undefined} />{fieldError("quantity")}</div>
+              <div className="form-field form-field-full"><label htmlFor="message">Tell us about your requirements *</label><Textarea id="message" name="message" maxLength={2000} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} />{fieldError("message")}</div>
+            </div>
+            <Button className="form-submit" type="submit" size="lg">Send enquiry <ArrowUpRight aria-hidden="true" /></Button>
+            {submittedName ? <div className="form-success" role="status"><CheckCircle2 size={20} aria-hidden="true" /><span>Thank you, {submittedName}. Your enquiry has been prepared. This demo form does not yet send messages to the Aselus team.</span></div> : null}
+            <p className="form-note">This enquiry form is a frontend preview; submissions are not delivered to an inbox yet.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

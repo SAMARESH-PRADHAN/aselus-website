@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/config/company";
+import { categories } from "@/data/categories";
 
 const links = [
   ["Home", "home"],
@@ -53,7 +54,7 @@ export function SiteNav() {
             <small>ENTERPRISE PVT. LTD.</small>
           </span>
         </a>
-        <nav className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+        <nav id="mobile-navigation" className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
           {links.map(([label, id]) => (
             <a
               key={id}
@@ -104,7 +105,6 @@ export function FloatingWhatsApp() {
 }
 
 export function SiteFooter() {
-  const productLinks = ["Medical Uniform", "Corporate", "Hotel Uniform", "Industrial", "School Uniform", "T-Shirt", "Security Uniform"];
   return (
     <footer className="site-footer">
       <div className="footer-main page-gutter section-wrap">
@@ -126,12 +126,12 @@ export function SiteFooter() {
         </div>
         <div className="footer-column">
           <h2>Products</h2>
-          <ul>{productLinks.map((label) => <li key={label}><a href="#products">{label}</a></li>)}</ul>
+          <ul>{categories.map((category) => <li key={category.id}><a href="#products">{category.name}</a></li>)}</ul>
         </div>
         <div className="footer-column">
           <h2>Explore</h2>
           <ul>
-            <li><a href="#incartion">Incartion Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
+            <li><a href={company.incartionStoreUrl}>Incartion Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
             <li><a href="#contact">Request a Quote</a></li>
           </ul>
         </div>
