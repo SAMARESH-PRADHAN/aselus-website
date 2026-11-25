@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep reusable homepage sections in focused landing modules and source company details and product categories from centralized configuration/data files so future business edits do not require changes across presentation code.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -47,6 +47,10 @@ const galleryItems = [
   { title: "Made for healthcare", category: "Medical uniforms", image: "/images/aselus-medical-uniform.webp", alt: "Blue healthcare scrubs and a white coat" },
   { title: "Crafted in every detail", category: "Customization", image: "/images/aselus-customization-studio.webp", alt: "Custom polo shirts, embroidery and fabric swatches" },
   { title: "Professional from every angle", category: "Hospitality & corporate", image: "/images/aselus-hospitality-uniform.webp", alt: "Chef coat, waistcoat and tailored corporate jackets" },
+  { title: "Schoolwear with a signature", category: "School uniforms", image: "/images/aselus-school-uniform.webp", alt: "Navy school blazer, pleated skirt, white shirt, tie and trousers" },
+  { title: "A confident first impression", category: "Security uniforms", image: "/images/aselus-security-uniform.webp", alt: "Professional blue security uniform shirt and navy trousers" },
+  { title: "Made with care", category: "Workshop & production", image: "/images/aselus-workshop.webp", alt: "A worker carefully guiding blue-trimmed fabric through a sewing machine" },
+  { title: "Ready for what's next", category: "Finished products", image: "/images/aselus-finished-products.webp", alt: "Folded custom polo shirts and uniform pieces prepared in packaging" },
 ];
 
 export function AboutSection() {
@@ -54,7 +58,7 @@ export function AboutSection() {
     <section id="about" className="about-section page-gutter" aria-labelledby="about-heading">
       <div className="about-grid section-wrap">
         <div className="about-visual reveal">
-          <img src="/images/aselus-customization-studio.webp" alt="Carefully finished polo shirts and fabric samples in a customization studio" loading="lazy" decoding="async" />
+          <img src="/images/aselus-workshop.webp" alt="An apparel workshop stitching fabric with careful attention to finish" loading="lazy" decoding="async" />
           <div className="about-stamp"><strong>01—∞</strong><span>From one idea to a whole team</span></div>
         </div>
         <div className="about-copy reveal reveal-delay-1">
@@ -169,7 +173,7 @@ export function IncartionSection() {
           <p className="incartion-footnote">Incartion is the online customization brand from {company.shortName}.</p>
         </div>
         <div className="incartion-visual reveal reveal-delay-2">
-          <div className="incartion-photo"><img src="/images/aselus-customization-studio.webp" alt="Custom polo shirts and fabric choices in the Incartion design studio" loading="lazy" decoding="async" /></div>
+          <div className="incartion-photo"><img src="/images/aselus-finished-products.webp" alt="Personalized apparel prepared as finished products" loading="lazy" decoding="async" /></div>
           <div className="floating-note"><strong>Start with an idea.</strong><span>Bring your design, artwork or logo into the process.</span></div>
           <div className="floating-note-bottom">Wear the result ↗</div>
         </div>
@@ -232,9 +236,16 @@ export function LeadershipSection() {
 
 export function GallerySection() {
   const [selectedImage, setSelectedImage] = useState<(typeof galleryItems)[number] | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!selectedImage) return;
+    if (!selectedImage) {
+      triggerRef.current?.focus();
+      triggerRef.current = null;
+      return;
+    }
+    closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedImage(null);
     };
@@ -248,7 +259,7 @@ export function GallerySection() {
         <div className="gallery-head reveal"><div><span className="eyebrow">Gallery</span><h2 className="section-heading" id="gallery-heading">From ideas to <em>real products.</em></h2></div><p>A look at the apparel, materials and finishing that inspire the Aselus collection.</p></div>
         <div className="gallery-grid">
           {galleryItems.map((item, index) => (
-            <Button className={`gallery-card reveal reveal-delay-${(index % 3) + 1}`} variant="ghost" key={item.title} type="button" aria-label={`View ${item.category}: ${item.title}`} onClick={() => setSelectedImage(item)}>
+            <Button className={`gallery-card reveal reveal-delay-${(index % 3) + 1}`} variant="ghost" key={item.title} type="button" aria-label={`View ${item.category}: ${item.title}`} onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedImage(item); }}>
               <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
               <span className="gallery-label"><span>{item.title}</span><small>{item.category}</small></span>
             </Button>
@@ -258,7 +269,7 @@ export function GallerySection() {
       {selectedImage ? (
         <div className="lightbox" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSelectedImage(null); }}>
           <div className="lightbox-content" role="dialog" aria-modal="true" aria-label={`${selectedImage.category} image`}>
-            <Button className="lightbox-close" size="icon" variant="outline" aria-label="Close image" type="button" onClick={() => setSelectedImage(null)}><X size={18} /></Button>
+            <Button ref={closeButtonRef} className="lightbox-close" size="icon" variant="outline" aria-label="Close image" type="button" onClick={() => setSelectedImage(null)}><X size={18} /></Button>
             <img src={selectedImage.image} alt={selectedImage.alt} />
             <div className="lightbox-caption"><strong>{selectedImage.title}</strong><span>{selectedImage.category}</span></div>
           </div>

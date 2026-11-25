@@ -14,6 +14,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Customized apparel, uniforms and product solutions for businesses, institutions and individuals—from minimum orders to bulk requirements." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "keywords", content: "customized products, customized apparel, industrial uniform, corporate uniform, medical uniform, hotel uniform, school uniform, customized T-shirt, bulk uniform supplier, Bhubaneswar, Odisha" },
     ],
   }),
   component: Index,

@@ -45,8 +45,8 @@ export const categories: ProductCategory[] = [
     name: "School Uniform",
     description: "Coordinated schoolwear created for students and institutions.",
     subcategories: ["Shirt", "Trouser", "Skirt", "Tie & Belt", "Blazer"],
-    image: "/images/aselus-hospitality-uniform.webp",
-    imageAlt: "Tailored uniform garments arranged in a bright studio",
+    image: "/images/aselus-school-uniform.webp",
+    imageAlt: "Navy school blazers, a pleated skirt, white shirt and tie",
   },
   {
     id: "tshirt",
@@ -61,7 +61,7 @@ export const categories: ProductCategory[] = [
     name: "Security Guard Uniform",
     description: "Professional uniform solutions for security personnel.",
     subcategories: ["Shirt", "Pant"],
-    image: "/images/aselus-apparel-editorial.webp",
-    imageAlt: "Professional uniform garments on display",
+    image: "/images/aselus-security-uniform.webp",
+    imageAlt: "Professional blue security shirt and navy trousers",
   },
 ];
