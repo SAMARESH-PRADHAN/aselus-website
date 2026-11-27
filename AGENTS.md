@@ -31,3 +31,4 @@ use the editor.
 
 ## Application structure
 - Keep reusable homepage sections in focused landing modules and source company details and product categories from centralized configuration/data files so future business edits do not require changes across presentation code.
+- Build apparel depth and interaction with CSS 3D transforms rather than a WebGL runtime, keeping product showcases lightweight and touch-friendly.

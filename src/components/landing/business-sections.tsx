@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -42,15 +42,43 @@ const advantages = [
   { title: "One business partner", copy: "Multiple apparel and customization requirements brought together.", icon: HeartHandshake },
 ];
 
+function trackCardPointer(event: ReactPointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  event.currentTarget.style.setProperty("--tilt-x", `${(x - 0.5) * 10}deg`);
+  event.currentTarget.style.setProperty("--tilt-y", `${(0.5 - y) * 10}deg`);
+  event.currentTarget.style.setProperty("--pointer-x", `${x * 100}%`);
+  event.currentTarget.style.setProperty("--pointer-y", `${y * 100}%`);
+}
+
+function resetCardPointer(event: ReactPointerEvent<HTMLElement>) {
+  event.currentTarget.style.setProperty("--tilt-x", "0deg");
+  event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  event.currentTarget.style.setProperty("--pointer-x", "50%");
+  event.currentTarget.style.setProperty("--pointer-y", "50%");
+}
+
+const galleryFilters = [
+  { id: "all", label: "All creations" },
+  { id: "health", label: "Healthcare & safety" },
+  { id: "workwear", label: "Corporate & hotel" },
+  { id: "studio", label: "Custom & workshop" },
+] as const;
+
+type GalleryFilter = (typeof galleryFilters)[number]["id"];
+
 const galleryItems = [
-  { title: "A range of possibilities", category: "Custom apparel", image: "/images/aselus-apparel-editorial.webp", alt: "Assorted apparel including blazer, medical scrubs, polo shirt and safety jacket" },
-  { title: "Made for healthcare", category: "Medical uniforms", image: "/images/aselus-medical-uniform.webp", alt: "Blue healthcare scrubs and a white coat" },
-  { title: "Crafted in every detail", category: "Customization", image: "/images/aselus-customization-studio.webp", alt: "Custom polo shirts, embroidery and fabric swatches" },
-  { title: "Professional from every angle", category: "Hospitality & corporate", image: "/images/aselus-hospitality-uniform.webp", alt: "Chef coat, waistcoat and tailored corporate jackets" },
-  { title: "Schoolwear with a signature", category: "School uniforms", image: "/images/aselus-school-uniform.webp", alt: "Navy school blazer, pleated skirt, white shirt, tie and trousers" },
-  { title: "A confident first impression", category: "Security uniforms", image: "/images/aselus-security-uniform.webp", alt: "Professional blue security uniform shirt and navy trousers" },
-  { title: "Made with care", category: "Workshop & production", image: "/images/aselus-workshop.webp", alt: "A worker carefully guiding blue-trimmed fabric through a sewing machine" },
-  { title: "Ready for what's next", category: "Finished products", image: "/images/aselus-finished-products.webp", alt: "Folded custom polo shirts and uniform pieces prepared in packaging" },
+  { id: "ASE-01", title: "A range of possibilities", category: "Custom apparel", group: "studio", image: "/images/aselus-apparel-editorial.webp", alt: "Assorted apparel including blazer, medical scrubs, polo shirt and safety jacket", detail: "One apparel partner for a wide range of professional and personal requirements." },
+  { id: "ASE-02", title: "Made for healthcare", category: "Medical uniforms", group: "health", image: "/images/aselus-medical-uniform.webp", alt: "Blue healthcare scrubs and a white coat", detail: "Healthcare apparel shaped around practical use, team identity and your brief." },
+  { id: "ASE-03", title: "Crafted in every detail", category: "Customization", group: "studio", image: "/images/aselus-customization-studio.webp", alt: "Custom polo shirts, embroidery and fabric swatches", detail: "Explore artwork, color and placement choices for a product that feels personal." },
+  { id: "ASE-04", title: "Professional from every angle", category: "Hospitality & corporate", group: "workwear", image: "/images/aselus-hospitality-uniform.webp", alt: "Chef coat, waistcoat and tailored corporate jackets", detail: "Coordinated apparel ideas for service teams, workplaces and hospitality settings." },
+  { id: "ASE-05", title: "Schoolwear with a signature", category: "School uniforms", group: "workwear", image: "/images/aselus-school-uniform.webp", alt: "Navy school blazer, pleated skirt, white shirt, tie and trousers", detail: "A unified look for schools and institutions, developed to their requirements." },
+  { id: "ASE-06", title: "A confident first impression", category: "Security uniforms", group: "health", image: "/images/aselus-security-uniform.webp", alt: "Professional blue security uniform shirt and navy trousers", detail: "Professional uniform direction for security teams and their day-to-day needs." },
+  { id: "ASE-07", title: "Made with care", category: "Workshop & production", group: "studio", image: "/images/aselus-workshop.webp", alt: "A worker carefully guiding blue-trimmed fabric through a sewing machine", detail: "A closer look at the careful work behind a finished apparel piece." },
+  { id: "ASE-08", title: "Ready for what's next", category: "Finished products", group: "studio", image: "/images/aselus-finished-products.webp", alt: "Folded custom polo shirts and uniform pieces prepared in packaging", detail: "Finished apparel prepared around the design and quantity in your order." },
 ];
 
 export function AboutSection() {
@@ -91,7 +119,7 @@ export function CapabilitiesSection() {
         </div>
         <div className="capability-grid">
           {capabilities.map(({ title, copy, icon: Icon }, index) => (
-            <article className={`capability-item reveal reveal-delay-${(index % 3) + 1}`} key={title}>
+            <article className={`capability-item reveal reveal-delay-${(index % 3) + 1}`} key={title} onPointerMove={trackCardPointer} onPointerLeave={resetCardPointer}>
               <span className="capability-icon"><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
               <div><h3>{title}</h3><p>{copy}</p></div>
             </article>
@@ -104,6 +132,7 @@ export function CapabilitiesSection() {
 
 export function CollectionSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedSubcategory, setSelectedSubcategory] = useState(categories[0]?.subcategories[0] ?? "");
   const category = categories[activeIndex] ?? categories[0];
   if (!category) return null;
 
@@ -126,7 +155,10 @@ export function CollectionSection() {
                 aria-controls="category-panel"
                 id={`category-tab-${item.id}`}
                 className="category-tab"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index);
+                  setSelectedSubcategory(item.subcategories[0] ?? "");
+                }}
               >
                 <span>{item.name}</span><small>{String(index + 1).padStart(2, "0")}</small><ChevronRight size={16} aria-hidden="true" />
               </Button>
@@ -142,9 +174,12 @@ export function CollectionSection() {
               <h3>{category.name}</h3>
               <p>{category.description}</p>
               <span className="subcategory-label">Explore the range</span>
-              <div className="subcategory-list">
-                {category.subcategories.map((item) => <span className="subcategory" key={item}>{item}</span>)}
+              <div className="subcategory-list" aria-label="Choose a product style">
+                {category.subcategories.map((item) => (
+                  <Button className="subcategory" key={item} type="button" variant="ghost" aria-pressed={selectedSubcategory === item} onClick={() => setSelectedSubcategory(item)}>{item}</Button>
+                ))}
               </div>
+              <p className="category-focus" aria-live="polite">Current focus <strong>{selectedSubcategory || category.name}</strong></p>
               <a className="category-explore" href="#contact">Explore category <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -155,6 +190,9 @@ export function CollectionSection() {
 }
 
 export function IncartionSection() {
+  const [shirtTone, setShirtTone] = useState("cobalt");
+  const [artworkPosition, setArtworkPosition] = useState("chest");
+
   return (
     <section className="incartion-section page-gutter" id="incartion" aria-labelledby="incartion-heading">
       <div className="incartion-inner section-wrap">
@@ -173,9 +211,32 @@ export function IncartionSection() {
           <p className="incartion-footnote">Incartion is the online customization brand from {company.shortName}.</p>
         </div>
         <div className="incartion-visual reveal reveal-delay-2">
-          <div className="incartion-photo"><img src="/images/aselus-finished-products.webp" alt="Personalized apparel prepared as finished products" loading="lazy" decoding="async" /></div>
-          <div className="floating-note"><strong>Start with an idea.</strong><span>Bring your design, artwork or logo into the process.</span></div>
-          <div className="floating-note-bottom">Wear the result ↗</div>
+          <div className="studio-stage" data-shirt-tone={shirtTone} data-artwork-position={artworkPosition}>
+            <span className="studio-index">INCARTION / STUDIO 01</span>
+            <div className="studio-orbit studio-orbit-one" aria-hidden="true" />
+            <div className="studio-orbit studio-orbit-two" aria-hidden="true" />
+            <div className="shirt-plinth" aria-hidden="true"><span /><span /><span /></div>
+            <svg className="shirt-object" viewBox="0 0 360 400" role="img" aria-label={`Customizable T-shirt preview in ${shirtTone} with artwork at the ${artworkPosition}`}>
+              <path className="shirt-body" d="M128 34 94 45 54 120l42 24 22-36v246q62 19 124 0V108l22 36 42-24-40-75-34-11c-8 21-27 32-50 32s-42-11-50-32Z" />
+              <path className="shirt-seams" d="m128 34 17 29m87-29-17 29M118 108l-22 36m146-36 22 36m-147-31v241m126-241v241" />
+              <path className="shirt-collar" d="M145 63c8 12 20 18 35 18s27-6 35-18" />
+              <g className="shirt-art shirt-art-chest"><path d="M234 139h26v26h-26z" /><text x="247" y="157" textAnchor="middle">A</text></g>
+              <g className="shirt-art shirt-art-back"><path d="M136 132h88v48h-88z" /><text x="180" y="154" textAnchor="middle">YOUR</text><text x="180" y="169" textAnchor="middle">DESIGN</text></g>
+            </svg>
+            <div className="studio-callout studio-callout-top"><span>01</span><strong>Make it yours</strong></div>
+            <div className="studio-controls">
+              <div className="studio-control-row"><span>Fabric tone</span><div className="studio-swatches" aria-label="Choose a shirt color">
+                {[{ id: "obsidian", label: "Obsidian" }, { id: "paper", label: "Pure white" }, { id: "cobalt", label: "Cobalt" }, { id: "steel", label: "Heather grey" }].map((tone) => (
+                  <Button key={tone.id} className="studio-swatch" data-tone={tone.id} type="button" variant="ghost" aria-label={tone.label} aria-pressed={shirtTone === tone.id} onClick={() => setShirtTone(tone.id)} />
+                ))}
+              </div></div>
+              <div className="studio-control-row"><span>Artwork position</span><div className="studio-position-toggle" role="group" aria-label="Choose artwork position">
+                <Button type="button" variant="ghost" aria-pressed={artworkPosition === "chest"} onClick={() => setArtworkPosition("chest")}>Chest crest</Button>
+                <Button type="button" variant="ghost" aria-pressed={artworkPosition === "back"} onClick={() => setArtworkPosition("back")}>Back print</Button>
+              </div></div>
+            </div>
+            <div className="studio-callout studio-callout-bottom"><strong>Start with an idea.</strong><span>Wear the result ↗</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -236,6 +297,7 @@ export function LeadershipSection() {
 
 export function GallerySection() {
   const [selectedImage, setSelectedImage] = useState<(typeof galleryItems)[number] | null>(null);
+  const [activeFilter, setActiveFilter] = useState<GalleryFilter>("all");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -245,22 +307,34 @@ export function GallerySection() {
       triggerRef.current = null;
       return;
     }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedImage(null);
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [selectedImage]);
+
+  const visibleItems = galleryItems.filter((item) => activeFilter === "all" || item.group === activeFilter);
 
   return (
     <section className="gallery-section page-gutter" id="gallery" aria-labelledby="gallery-heading">
       <div className="section-wrap">
-        <div className="gallery-head reveal"><div><span className="eyebrow">Gallery</span><h2 className="section-heading" id="gallery-heading">From ideas to <em>real products.</em></h2></div><p>A look at the apparel, materials and finishing that inspire the Aselus collection.</p></div>
-        <div className="gallery-grid">
-          {galleryItems.map((item, index) => (
-            <Button className={`gallery-card reveal reveal-delay-${(index % 3) + 1}`} variant="ghost" key={item.title} type="button" aria-label={`View ${item.category}: ${item.title}`} onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedImage(item); }}>
+        <div className="gallery-head reveal"><div><span className="eyebrow">The Aselus collection</span><h2 className="section-heading" id="gallery-heading">From ideas to <em>real products.</em></h2></div><p>Apparel, materials and finishing—seen through the lens of a modern customization studio.</p></div>
+        <div className="gallery-toolbar reveal" role="group" aria-label="Filter gallery">
+          {galleryFilters.map((filter) => <Button key={filter.id} className="gallery-filter" type="button" variant="ghost" aria-pressed={activeFilter === filter.id} onClick={() => setActiveFilter(filter.id)}>{filter.label}</Button>)}
+        </div>
+        <div className="gallery-grid" aria-live="polite">
+          {visibleItems.map((item, index) => (
+            <Button className={`gallery-card reveal reveal-delay-${(index % 3) + 1}${item.id === "ASE-01" ? " gallery-card-featured" : ""}${item.id === "ASE-07" ? " gallery-card-wide" : ""}`} variant="ghost" key={item.id} type="button" aria-label={`Inspect ${item.category}: ${item.title}`} onPointerMove={trackCardPointer} onPointerLeave={resetCardPointer} onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedImage(item); }}>
               <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <span className="gallery-index">{item.id}</span>
+              <span className="gallery-inspect" aria-hidden="true"><ArrowUpRight size={18} /></span>
               <span className="gallery-label"><span>{item.title}</span><small>{item.category}</small></span>
             </Button>
           ))}
@@ -268,10 +342,17 @@ export function GallerySection() {
       </div>
       {selectedImage ? (
         <div className="lightbox" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSelectedImage(null); }}>
-          <div className="lightbox-content" role="dialog" aria-modal="true" aria-label={`${selectedImage.category} image`}>
-            <Button ref={closeButtonRef} className="lightbox-close" size="icon" variant="outline" aria-label="Close image" type="button" onClick={() => setSelectedImage(null)}><X size={18} /></Button>
-            <img src={selectedImage.image} alt={selectedImage.alt} />
-            <div className="lightbox-caption"><strong>{selectedImage.title}</strong><span>{selectedImage.category}</span></div>
+          <section className="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="gallery-dialog-title" aria-describedby="gallery-dialog-description">
+            <div className="lightbox-visual"><img src={selectedImage.image} alt={selectedImage.alt} /><span>{selectedImage.id} / ASELUS FIELD NOTES</span></div>
+            <div className="lightbox-details">
+              <Button ref={closeButtonRef} className="lightbox-close" size="icon" variant="outline" aria-label="Close inspection" type="button" onClick={() => setSelectedImage(null)}><X size={18} /></Button>
+              <span className="eyebrow">Product study / {selectedImage.category}</span>
+              <h3 id="gallery-dialog-title">{selectedImage.title}</h3>
+              <p id="gallery-dialog-description">{selectedImage.detail}</p>
+              <div className="inspection-notes"><span>YOUR BRIEF</span><p>Color, artwork, placement and quantities can be discussed around your requirements.</p></div>
+              <div className="inspection-methods"><span>Customization ideas</span><div><span>Embroidery</span><span>DTF</span><span>Screen print</span></div></div>
+              <a className="inspection-cta" href="#contact" onClick={() => setSelectedImage(null)}>Enquire for bulk <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
       ) : null}

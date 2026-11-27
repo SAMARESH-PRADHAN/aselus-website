@@ -22,6 +22,8 @@ export function Hero() {
           <a className="hero-talk" href="#contact">Talk to us <ArrowRight size={13} aria-hidden="true" /></a>
         </div>
         <div className="hero-visual reveal reveal-delay-2 is-visible">
+          <div className="hero-stage-ring hero-stage-ring-a" aria-hidden="true" />
+          <div className="hero-stage-ring hero-stage-ring-b" aria-hidden="true" />
           <div className="hero-image-frame">
             <span className="hero-index">01 / 07 — THE COLLECTION</span>
             <img src="/images/aselus-apparel-editorial.webp" alt="Custom polo, blazer, medical scrubs and safety jacket in an apparel studio" fetchPriority="high" />
@@ -30,6 +32,8 @@ export function Hero() {
               <span>One clear identity, from the first piece to the full team.</span>
             </div>
           </div>
+          <div className="hero-stage-chip hero-stage-chip-top"><span>01—∞</span><strong>Minimum to bulk</strong></div>
+          <div className="hero-stage-chip hero-stage-chip-bottom"><span>ASELUS / FIELD NOTE</span><strong>Built around your brief</strong></div>
           <div className="hero-caption"><span>Designed to represent</span><strong>People · Purpose · Brand</strong></div>
         </div>
       </div>
