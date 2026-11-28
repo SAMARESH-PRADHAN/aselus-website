@@ -146,7 +146,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-legal page-gutter section-wrap">
         <span>© 2026 {company.name} All Rights Reserved.</span>
-        <span>Designed &amp; Developed by <a href="#contact">Blackmoon Technology</a></span>
+        <span>Designed &amp; Developed by <a href="#contact">Blackmoon AI & Tech Labs , BHUBANESWAR</a></span>
       </div>
     </footer>
   );
