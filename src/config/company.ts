@@ -11,7 +11,7 @@ export const company = {
   email: "aseluspvtltd@gmail.com",
   ownerName: "Subhadra Behera",
   ownerDesignation: "Managing Director & Owner",
-  associatedBrand: "Incartion",
+  associatedBrand: "Incarnation",
   incartionStoreUrl: "#",
   socialLinks: {
     instagram: "#",

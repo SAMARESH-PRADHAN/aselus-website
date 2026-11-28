@@ -16,7 +16,7 @@ export function Hero() {
               <a href="#products">Explore our products <ArrowRight aria-hidden="true" /></a>
             </Button>
             <Button asChild size="lg" variant="outline" className="button-secondary">
-              <a href="#incartion">Explore Incartion <ArrowUpRight aria-hidden="true" /></a>
+              <a href="#incartion">Explore Incarnation <ArrowUpRight aria-hidden="true" /></a>
             </Button>
           </div>
           <a className="hero-talk" href="#contact">Talk to us <ArrowRight size={13} aria-hidden="true" /></a>

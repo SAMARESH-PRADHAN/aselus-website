@@ -8,7 +8,7 @@ const links = [
   ["Home", "home"],
   ["About", "about"],
   ["Products", "products"],
-  ["Incartion", "incartion"],
+  ["Incarnation", "incartion"],
   ["Mission & Vision", "mission"],
   ["Gallery", "gallery"],
   ["Contact", "contact"],
@@ -48,7 +48,11 @@ export function SiteNav() {
     <header className={`site-nav${isScrolled ? " is-scrolled" : ""}`}>
       <div className="nav-inner">
         <a className="brand-mark" href="#home" onClick={closeMenu} aria-label="Aselus home">
-          <span className="brand-symbol" aria-hidden="true">A.</span>
+          <img
+            src={isScrolled ? "/images/aselus-logo-black.png" : "/images/aselus-logo-white.png"}
+            alt="Aselus Logo"
+            className="brand-logo-img"
+          />
           <span className="brand-wordmark">
             <strong>{company.shortName}</strong>
             <small>ENTERPRISE PVT. LTD.</small>
@@ -67,7 +71,7 @@ export function SiteNav() {
             </a>
           ))}
           <a className="nav-store" href="#incartion" onClick={closeMenu}>
-            Explore Incartion <ArrowUpRight size={14} aria-hidden="true" />
+            Explore Incarnation <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
         <Button
@@ -110,7 +114,11 @@ export function SiteFooter() {
       <div className="footer-main page-gutter section-wrap">
         <div className="footer-about">
           <a className="brand-mark" href="#home" aria-label="Aselus home">
-            <span className="brand-symbol" aria-hidden="true">A.</span>
+            <img
+              src="/images/aselus-logo-white.png"
+              alt="Aselus Logo"
+              className="brand-logo-img brand-logo-footer"
+            />
             <span className="brand-wordmark"><strong>{company.shortName}</strong><small>ENTERPRISE PVT. LTD.</small></span>
           </a>
           <p>Customized apparel and professional uniform solutions, thoughtfully made for teams, businesses and institutions.</p>
@@ -131,7 +139,7 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2>Explore</h2>
           <ul>
-            <li><a href={company.incartionStoreUrl}>Incartion Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
+            <li><a href={company.incartionStoreUrl}>Incarnation Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
             <li><a href="#contact">Request a Quote</a></li>
           </ul>
         </div>
