@@ -70,14 +70,17 @@ function Index() {
           </div>
         </section>
         <AboutSection />
+        <LeadershipSection />
+        <ProcessSection />
+        <MissionSection />
         <CapabilitiesSection />
         <CollectionSection />
         <IncartionSection />
-        <WhyAselusSection />
-        <MissionSection />
-        <LeadershipSection />
+        {/* <WhyAselusSection /> */}
+        
+        
         <GallerySection />
-        <ProcessSection />
+        {/* <ProcessSection /> */}
         <BulkCallout />
         <ContactSection />
       </main>

@@ -7,7 +7,9 @@ export const company = {
   },
   phone: "+91 7788977307",
   phoneLink: "tel:+917788977307",
-  whatsappNumber: "917788977307",
+  phone2: "+91 9348921991",
+phone2Link: "tel:+919348921991",
+  whatsappNumber: "919348921991",
   email: "aseluspvtltd@gmail.com",
   ownerName: "Subhadra Behera",
   ownerDesignation: "Managing Director & Owner",
@@ -17,6 +19,6 @@ export const company = {
     instagram: "#",
     facebook: "#",
     twitter: "#",
-    whatsapp: "https://wa.me/917788977307",
+    whatsapp: "https://wa.me/919348921991",
   },
 } as const;
