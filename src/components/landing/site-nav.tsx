@@ -4,12 +4,22 @@ import { Button } from "@/components/ui/button";
 import { company } from "@/config/company";
 import { categories } from "@/data/categories";
 
+// const links = [
+//   ["Home", "home"],
+//   ["About", "about"],
+//   ["Products", "products"],
+//   ["Incarnation", "incartion"],
+//   ["Mission & Vision", "mission"],
+//   ["Gallery", "gallery"],
+//   ["Contact", "contact"],
+// ] as const;
 const links = [
   ["Home", "home"],
   ["About", "about"],
+  ["Process", "process"],      // add id="process" on ProcessSection
+  ["Mission & Vision", "mission"],
   ["Products", "products"],
   ["Incarnation", "incartion"],
-  ["Mission & Vision", "mission"],
   ["Gallery", "gallery"],
   ["Contact", "contact"],
 ] as const;
