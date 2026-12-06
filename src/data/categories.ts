@@ -14,7 +14,7 @@ export const categories: ProductCategory[] = [
     name: "Medical Uniform",
     description:
       "Professional apparel designed for healthcare environments.",
-    image: "/images/aselus-medical-uniform.webp",
+    image: "/images/hospitaluniform-all.avif",
     imageAlt: "Blue medical scrubs and a white lab coat",
     subcategories: [
       {
@@ -35,7 +35,7 @@ export const categories: ProductCategory[] = [
     name: "Corporate",
     description:
       "Professional corporate wear designed around your organization's identity.",
-    image: "/images/corporate-full.avif",
+    image: "/images/corporateuniform-all.avif",
     subcategories: [
       {
         name: "Shirt",
@@ -94,7 +94,7 @@ export const categories: ProductCategory[] = [
         imageAlt: "Hotel waistcoat",
       },
     ],
-    image: "/images/hotel-all.avif",
+    image: "/images/hoteluniform-all.avif",
     imageAlt:
       "Chef coat, waistcoat and tailored hospitality uniforms",
   },
@@ -126,7 +126,7 @@ export const categories: ProductCategory[] = [
         imageAlt: "Industrial safety jacket",
       },
     ],
-    image: "/images/industrial-all.avif",
+    image: "/images/industrialuniform-all.avif",
     imageAlt:
       "Reflective safety jacket and workwear on display",
   },
@@ -207,7 +207,7 @@ export const categories: ProductCategory[] = [
         imageAlt: "Security guard uniform pant",
       },
     ],
-    image: "/images/aselus-security-uniform.webp",
+    image: "/images/sequritygurduniform-all.avif",
     imageAlt:
       "Professional blue security shirt and navy trousers",
   },
