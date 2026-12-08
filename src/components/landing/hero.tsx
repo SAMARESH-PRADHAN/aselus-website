@@ -9,8 +9,10 @@ export function Hero() {
       <div className="hero-grid">
         <div className="hero-copy reveal is-visible">
           <span className="eyebrow">A customization &amp; apparel studio</span>
-          <h1 className="hero-title" id="hero-title">Customized products.<span>Built for your business.</span></h1>
-          <p className="hero-description">From individual customization to large-scale industrial requirements, we create apparel and products designed around your brand.</p>
+          <h1 className="hero-title" id="hero-title">Garment &amp; Uniform Manufacturer in Bhubaneswar, Odisha</h1>
+          <p className="hero-description">
+            Aselus Enterprise Pvt. Ltd. is a trusted Garment Manufacturer in Bhubaneswar and Uniform Manufacturer in Bhubaneswar, serving businesses and institutions as a dedicated Garment Manufacturer in Odisha and Uniform Manufacturer in Odisha. We craft men&apos;s readymade garments, shirts, T-shirts, women&apos;s kurtis, nightgowns, undergarments, and custom uniforms.
+          </p>
           <div className="hero-actions">
             <Button asChild size="lg" className="button-primary">
               <a href="#products">Explore our products <ArrowRight aria-hidden="true" /></a>
@@ -26,7 +28,7 @@ export function Hero() {
           <div className="hero-stage-ring hero-stage-ring-b" aria-hidden="true" />
           <div className="hero-image-frame">
             <span className="hero-index">01 / 07 — THE COLLECTION</span>
-            <img src="/images/aselus-apparel-editorial.webp" alt="Custom polo, blazer, medical scrubs and safety jacket in an apparel studio" fetchPriority="high" />
+            <img src="/images/aselus-apparel-editorial.webp" alt="Custom polo, blazer, medical scrubs and safety jacket in an apparel studio" width={800} height={1000} fetchPriority="high" />
             <div className="hero-float-label">
               <strong>Made around you</strong>
               <span>One clear identity, from the first piece to the full team.</span>

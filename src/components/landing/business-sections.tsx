@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import {
   useEffect,
   useLayoutEffect,
@@ -802,9 +803,37 @@ console.log("ACTIVE CATEGORY:", category);
               <p className="category-focus" aria-live="polite">
                 Current focus <strong>{selectedSubcategory || category.name}</strong>
               </p>
-              <a className="category-explore" href="#contact">
-                Explore category <ArrowRight size={15} aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a className="category-explore" href="#contact">
+                  Enquire about {category.name}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+                {({
+                  medical: "/hospital-uniform-manufacturer-odisha",
+                  corporate: "/corporate-uniform-manufacturer-odisha",
+                  industrial: "/industrial-uniform-manufacturer-odisha",
+                  hotel: "/hotel-uniform-manufacturer-odisha",
+                  security: "/security-uniform-manufacturer-odisha",
+                  school: "/school-uniform-manufacturer-odisha",
+                  tshirts: "/t-shirt-manufacturer-odisha",
+                } as Record<string, string>)[category.id] && (
+                  <Link
+                    className="category-explore"
+                    to={({
+                      medical: "/hospital-uniform-manufacturer-odisha",
+                      corporate: "/corporate-uniform-manufacturer-odisha",
+                      industrial: "/industrial-uniform-manufacturer-odisha",
+                      hotel: "/hotel-uniform-manufacturer-odisha",
+                      security: "/security-uniform-manufacturer-odisha",
+                      school: "/school-uniform-manufacturer-odisha",
+                      tshirts: "/t-shirt-manufacturer-odisha",
+                    } as Record<string, string>)[category.id] as "/corporate-uniform-manufacturer-odisha"}
+                  >
+                    Explore {category.name} details
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -841,15 +870,17 @@ export function IncartionSection() {
             <li>Make it yours</li>
             <li>Order online</li>
           </ul>
-          <Button asChild size="lg" className="button-primary">
-            <a
-              href={company.incartionStoreUrl}
-              target={company.incartionStoreUrl === "#" ? undefined : "_blank"}
-              rel="noreferrer"
-            >
-              Shop Incarnation <ArrowUpRight aria-hidden="true" />
-            </a>
-          </Button>
+          {company.incartionStoreUrl !== "#" && (
+            <Button asChild size="lg" className="button-primary">
+              <a
+                href={company.incartionStoreUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Shop Incarnation <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+          )}
           <p className="incartion-footnote">
             Incarnation is the online customization brand from {company.shortName}.
           </p>

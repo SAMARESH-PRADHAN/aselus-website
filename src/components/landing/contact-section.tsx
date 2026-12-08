@@ -174,30 +174,42 @@ export function ContactSection() {
               </div>
             </div>
             <div className="social-row" aria-label="Social media">
-              <a
-                className="social-link"
-                href={company.socialLinks.instagram}
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <Instagram size={17} aria-hidden="true" />
-              </a>
-              <a
-                className="social-link"
-                href={company.socialLinks.facebook}
-                aria-label="Facebook"
-                title="Facebook"
-              >
-                <Facebook size={17} aria-hidden="true" />
-              </a>
-              <a
-                className="social-link"
-                href={company.socialLinks.twitter}
-                aria-label="Twitter"
-                title="Twitter"
-              >
-                <Twitter size={17} aria-hidden="true" />
-              </a>
+              {company.socialLinks.instagram !== "#" && (
+                <a
+                  className="social-link"
+                  href={company.socialLinks.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  title="Instagram"
+                >
+                  <Instagram size={17} aria-hidden="true" />
+                </a>
+              )}
+              {company.socialLinks.facebook !== "#" && (
+                <a
+                  className="social-link"
+                  href={company.socialLinks.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                  title="Facebook"
+                >
+                  <Facebook size={17} aria-hidden="true" />
+                </a>
+              )}
+              {company.socialLinks.twitter !== "#" && (
+                <a
+                  className="social-link"
+                  href={company.socialLinks.twitter}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Twitter"
+                  title="Twitter"
+                >
+                  <Twitter size={17} aria-hidden="true" />
+                </a>
+              )}
               <a
                 className="social-link"
                 href={company.socialLinks.whatsapp}
@@ -334,14 +346,14 @@ export function ContactSection() {
               <div className="form-success" role="status">
                 <CheckCircle2 size={20} aria-hidden="true" />
                 <span>
-                  Thank you, {submittedName}. Your enquiry has been prepared. This demo form does
-                  not yet send messages to the Aselus team.
+                  Thank you, {submittedName}. WhatsApp has been opened with your enquiry—please press
+                  Send in WhatsApp to deliver your message to the Aselus team.
                 </span>
               </div>
             ) : null}
             <p className="form-note">
-              This enquiry form is a frontend preview; submissions are not delivered to an inbox
-              yet.
+              Submitting opens WhatsApp ({company.phone}) with your enquiry pre-filled. Please
+              press Send in WhatsApp to complete your message.
             </p>
           </form>
         </div>

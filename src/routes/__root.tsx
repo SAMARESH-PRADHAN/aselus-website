@@ -81,14 +81,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aselus Enterprise Pvt. Ltd." },
-      { name: "description", content: "Customized apparel, uniforms and product solutions for businesses, institutions and individuals." },
-      { name: "author", content: "" },
-      { property: "og:title", content: "Aselus Enterprise Pvt. Ltd." },
-      { property: "og:description", content: "Customized apparel, uniforms and product solutions for businesses, institutions and individuals." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

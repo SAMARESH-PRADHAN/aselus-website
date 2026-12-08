@@ -5,16 +5,53 @@ import { ContactSection } from "@/components/landing/contact-section";
 import { Hero } from "@/components/landing/hero";
 import { FloatingWhatsApp, SiteFooter, SiteNav } from "@/components/landing/site-nav";
 
+import { DEFAULT_SHARE_IMAGE, SITE_URL } from "@/data/seo-pages";
+import { company } from "@/config/company";
+
+const HOME_TITLE = "Uniform & Garment Manufacturer in Bhubaneswar | Aselus";
+const HOME_DESCRIPTION =
+  "Aselus Enterprise Pvt. Ltd. is a garment and uniform manufacturer in Bhubaneswar, Odisha, crafting corporate, hospital, industrial, hotel, and school uniforms.";
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: company.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/aselus-logo-black.png`,
+  image: DEFAULT_SHARE_IMAGE,
+  telephone: company.phone,
+  email: company.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.address.street,
+    addressLocality: "Bhubaneswar",
+    addressRegion: "Odisha",
+    postalCode: "751020",
+    addressCountry: "IN",
+  },
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aselus Enterprise Pvt. Ltd. | Customized Products & Industrial Uniforms" },
-      { name: "description", content: "Aselus Enterprise Pvt. Ltd. provides customized apparel, uniforms and product solutions for businesses, institutions and individuals, from minimum quantity orders to bulk requirements." },
-      { property: "og:title", content: "Aselus Enterprise Pvt. Ltd. | Customized Products & Industrial Uniforms" },
-      { property: "og:description", content: "Customized apparel, uniforms and product solutions for businesses, institutions and individuals—from minimum orders to bulk requirements." },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: DEFAULT_SHARE_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "keywords", content: "customized products, customized apparel, industrial uniform, corporate uniform, medical uniform, hotel uniform, school uniform, customized T-shirt, bulk uniform supplier, Bhubaneswar, Odisha" },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_DESCRIPTION },
+      { name: "twitter:image", content: DEFAULT_SHARE_IMAGE },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(localBusinessSchema),
+      },
     ],
   }),
   component: Index,

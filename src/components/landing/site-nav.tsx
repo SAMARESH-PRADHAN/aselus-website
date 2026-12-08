@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/config/company";
 import { categories } from "@/data/categories";
+
+const categoryRouteMap: Record<string, string> = {
+  medical: "/hospital-uniform-manufacturer-odisha",
+  corporate: "/corporate-uniform-manufacturer-odisha",
+  industrial: "/industrial-uniform-manufacturer-odisha",
+  hotel: "/hotel-uniform-manufacturer-odisha",
+  security: "/security-uniform-manufacturer-odisha",
+  school: "/school-uniform-manufacturer-odisha",
+  tshirts: "/t-shirt-manufacturer-odisha",
+};
 
 // const links = [
 //   ["Home", "home"],
@@ -57,10 +68,12 @@ export function SiteNav() {
   return (
     <header className={`site-nav${isScrolled ? " is-scrolled" : ""}`}>
       <div className="nav-inner">
-        <a className="brand-mark" href="#home" onClick={closeMenu} aria-label="Aselus home">
+        <a className="brand-mark" href="/#home" onClick={closeMenu} aria-label="Aselus home">
           <img
             src={isScrolled ? "/images/aselus-logo-black.png" : "/images/aselus-logo-white.png"}
-            alt="Aselus Logo"
+            alt="Aselus Enterprise Logo"
+            width={40}
+            height={40}
             className="brand-logo-img"
           />
           <span className="brand-wordmark">
@@ -73,14 +86,14 @@ export function SiteNav() {
             <a
               key={id}
               className={activeSection === id ? "is-active" : ""}
-              href={`#${id}`}
+              href={`/#${id}`}
               aria-current={activeSection === id ? "location" : undefined}
               onClick={closeMenu}
             >
               {label}
             </a>
           ))}
-          <a className="nav-store" href="#incartion" onClick={closeMenu}>
+          <a className="nav-store" href="/#incartion" onClick={closeMenu}>
             Explore Incarnation <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
@@ -123,10 +136,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main page-gutter section-wrap">
         <div className="footer-about">
-          <a className="brand-mark" href="#home" aria-label="Aselus home">
+          <a className="brand-mark" href="/#home" aria-label="Aselus home">
             <img
               src="/images/aselus-logo-white.png"
-              alt="Aselus Logo"
+              alt="Aselus Enterprise Logo"
+              width={40}
+              height={40}
+              loading="lazy"
               className="brand-logo-img brand-logo-footer"
             />
             <span className="brand-wordmark"><strong>{company.shortName}</strong><small>ENTERPRISE PVT. LTD.</small></span>
@@ -136,27 +152,44 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2>Company</h2>
           <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#mission">Mission &amp; Vision</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#mission">Mission &amp; Vision</a></li>
+            <li><a href="/#gallery">Gallery</a></li>
+            <li><a href="/#contact">Contact</a></li>
           </ul>
         </div>
         <div className="footer-column">
           <h2>Products</h2>
-          <ul>{categories.map((category) => <li key={category.id}><a href="#products">{category.name}</a></li>)}</ul>
+          <ul>
+            {categories.map((category) => (
+              <li key={category.id}>
+                <Link to={(categoryRouteMap[category.id] ?? "/#products") as "/corporate-uniform-manufacturer-odisha"}>
+                  {category.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="footer-column">
           <h2>Explore</h2>
           <ul>
-            <li><a href={company.incartionStoreUrl}>Incarnation Online Store <ArrowUpRight size={13} aria-hidden="true" /></a></li>
-            <li><a href="#contact">Request a Quote</a></li>
+            {company.incartionStoreUrl !== "#" && (
+              <li>
+                <a href={company.incartionStoreUrl} target="_blank" rel="noreferrer">
+                  Incarnation Online Store <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </li>
+            )}
+            <li><Link to="/bulk-uniform-supplier-odisha">Bulk Uniform Supplier</Link></li>
+            <li><Link to="/custom-clothing-manufacturer-odisha">Custom Clothing</Link></li>
+            <li><Link to="/private-label-clothing-manufacturer-india">Private Label &amp; OEM</Link></li>
+            <li><a href="/#contact">Request a Quote</a></li>
           </ul>
         </div>
       </div>
       <div className="footer-legal page-gutter section-wrap">
         <span>© 2026 {company.name} All Rights Reserved.</span>
-        <span>Designed &amp; Developed by <a href="#contact">Blackmoon AI & Tech Labs , BHUBANESWAR</a></span>
+        <span>Designed &amp; Developed by <a href="/#contact">Blackmoon AI &amp; Tech Labs , BHUBANESWAR</a></span>
       </div>
     </footer>
   );
