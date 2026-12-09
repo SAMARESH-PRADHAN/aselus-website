@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/config/company";
 import { categories } from "@/data/categories";
@@ -130,7 +130,47 @@ export function FloatingWhatsApp() {
     </a>
   );
 }
+export function ScrollToTop() {
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      setVisible(window.scrollY > 400);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const circumference = 2 * Math.PI * 20; // ring radius = 20
+
+  return (
+    <button
+      type="button"
+      className={`scroll-top${visible ? " is-visible" : ""}`}
+      aria-label="Scroll back to top"
+      title="Back to top"
+      tabIndex={visible ? 0 : -1}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle className="scroll-top-track" cx="24" cy="24" r="20" />
+        <circle
+          className="scroll-top-progress"
+          cx="24"
+          cy="24"
+          r="20"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - progress)}
+        />
+      </svg>
+      <ArrowUp className="scroll-top-arrow" size={18} aria-hidden="true" />
+    </button>
+  );
+}
 export function SiteFooter() {
   return (
     <footer className="site-footer">

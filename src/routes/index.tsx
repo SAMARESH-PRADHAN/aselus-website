@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { AboutSection, BulkCallout, CapabilitiesSection, CollectionSection, GallerySection, IncartionSection, LeadershipSection, MissionSection, ProcessSection, WhyAselusSection } from "@/components/landing/business-sections";
 import { ContactSection } from "@/components/landing/contact-section";
 import { Hero } from "@/components/landing/hero";
-import { FloatingWhatsApp, SiteFooter, SiteNav } from "@/components/landing/site-nav";
+import { FloatingWhatsApp, SiteFooter, SiteNav, ScrollToTop } from "@/components/landing/site-nav";
 
 import { DEFAULT_SHARE_IMAGE, SITE_URL } from "@/data/seo-pages";
 import { company } from "@/config/company";
@@ -123,6 +123,7 @@ function Index() {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <ScrollToTop />
       <span ref={cursorRef} className="custom-cursor" aria-hidden="true" />
     </div>
   );

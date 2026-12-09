@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FloatingWhatsApp, SiteFooter, SiteNav } from "@/components/landing/site-nav";
+import { FloatingWhatsApp, ScrollToTop, SiteFooter, SiteNav } from "@/components/landing/site-nav";
 import { company } from "@/config/company";
 import { categories } from "@/data/categories";
 import { seoPagesBySlug, type SeoPageData } from "@/data/seo-pages";
@@ -164,6 +164,7 @@ export function SeoPageTemplate({ page }: { page: SeoPageData }) {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <ScrollToTop />
     </div>
   );
 }
