@@ -704,8 +704,8 @@ export function CollectionSection() {
 
 const [selectedSubcategory, setSelectedSubcategory] = useState("");
   const category = categories[activeIndex];
-console.log("PRODUCT CATEGORIES:", categories);
-console.log("ACTIVE CATEGORY:", category);
+// console.log("PRODUCT CATEGORIES:", categories);
+// console.log("ACTIVE CATEGORY:", category);
   if (!category) return null;
 
   const activeSub = category.subcategories.find((s) => s.name === selectedSubcategory);

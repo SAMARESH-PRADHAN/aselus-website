@@ -17,9 +17,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { company } from "@/config/company";
 import { categories } from "@/data/categories";
 
-const MAP_QUERY = "Plot No. 192/944 A, Ananta Vihar, Pokhariput, Bhubaneswar, Odisha 751020";
-const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
-const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+// Embed URL taken from Google Maps → Share → Embed a map (src="..." value only)
+const MAP_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3743.438939856875!2d85.80242617502154!3d20.240622781218878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a700e3aaaaab%3A0x67e53e369e22813e!2sAselus%20Enterprises%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1796843884278!5m2!1sen!2sin";
+
+// Your short Google Maps link (opens the exact listing)
+const MAP_LINK_URL = "https://maps.app.goo.gl/jbDDFvvrx2vGdKxt6";
 const enquirySchema = z.object({
   fullName: z
     .string()
@@ -132,7 +135,7 @@ export function ContactSection() {
               <div>
                 <h3>Address</h3>
                 <a
-                  href="https://maps.google.com/?q=Plot+No.+192%2F944+A+Ananta+Vihar+Pokhariput+Bhubaneswar+Odisha+751020"
+                 href={MAP_LINK_URL}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -221,18 +224,18 @@ export function ContactSection() {
                 <MessageCircle size={17} aria-hidden="true" />
               </a>
             </div>
-            <div className="contact-map">
-              <iframe
-                title="Aselus location on Google Maps"
-                src={MAP_EMBED_URL}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <a className="contact-map-link" href={MAP_LINK_URL} target="_blank" rel="noreferrer">
-                Open in Google Maps <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
+           <div className="contact-map">
+  <iframe
+    title="Aselus Enterprises Pvt Ltd location on Google Maps"
+    src={MAP_EMBED_URL}
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+  />
+  <a className="contact-map-link" href={MAP_LINK_URL} target="_blank" rel="noreferrer">
+    Open in Google Maps <ArrowUpRight size={14} aria-hidden="true" />
+  </a>
+</div>
           </div>
 
           <form className="contact-form reveal reveal-delay-1" onSubmit={handleSubmit} noValidate>
