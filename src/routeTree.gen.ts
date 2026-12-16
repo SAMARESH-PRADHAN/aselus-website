@@ -10,13 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BulkUniformSupplierOdishaRouteImport } from './routes/bulk-uniform-supplier-odisha'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CorporateUniformManufacturerOdishaRouteImport } from './routes/corporate-uniform-manufacturer-odisha'
 import { Route as CustomClothingManufacturerOdishaRouteImport } from './routes/custom-clothing-manufacturer-odisha'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HospitalUniformManufacturerOdishaRouteImport } from './routes/hospital-uniform-manufacturer-odisha'
 import { Route as HotelUniformManufacturerOdishaRouteImport } from './routes/hotel-uniform-manufacturer-odisha'
 import { Route as IndustrialUniformManufacturerOdishaRouteImport } from './routes/industrial-uniform-manufacturer-odisha'
 import { Route as PrivateLabelClothingManufacturerIndiaRouteImport } from './routes/private-label-clothing-manufacturer-india'
+import { Route as ProcessRouteImport } from './routes/process'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SchoolUniformManufacturerOdishaRouteImport } from './routes/school-uniform-manufacturer-odisha'
 import { Route as SecurityUniformManufacturerOdishaRouteImport } from './routes/security-uniform-manufacturer-odisha'
 import { Route as TShirtManufacturerOdishaRouteImport } from './routes/t-shirt-manufacturer-odisha'
@@ -26,12 +31,22 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BulkUniformSupplierOdishaRoute =
   BulkUniformSupplierOdishaRouteImport.update({
     id: '/bulk-uniform-supplier-odisha',
     path: '/bulk-uniform-supplier-odisha',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CorporateUniformManufacturerOdishaRoute =
   CorporateUniformManufacturerOdishaRouteImport.update({
     id: '/corporate-uniform-manufacturer-odisha',
@@ -44,6 +59,11 @@ const CustomClothingManufacturerOdishaRoute =
     path: '/custom-clothing-manufacturer-odisha',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HospitalUniformManufacturerOdishaRoute =
   HospitalUniformManufacturerOdishaRouteImport.update({
     id: '/hospital-uniform-manufacturer-odisha',
@@ -68,6 +88,16 @@ const PrivateLabelClothingManufacturerIndiaRoute =
     path: '/private-label-clothing-manufacturer-india',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProcessRoute = ProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SchoolUniformManufacturerOdishaRoute =
   SchoolUniformManufacturerOdishaRouteImport.update({
     id: '/school-uniform-manufacturer-odisha',
@@ -89,26 +119,36 @@ const TShirtManufacturerOdishaRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/bulk-uniform-supplier-odisha': typeof BulkUniformSupplierOdishaRoute
+  '/contact': typeof ContactRoute
   '/corporate-uniform-manufacturer-odisha': typeof CorporateUniformManufacturerOdishaRoute
   '/custom-clothing-manufacturer-odisha': typeof CustomClothingManufacturerOdishaRoute
+  '/gallery': typeof GalleryRoute
   '/hospital-uniform-manufacturer-odisha': typeof HospitalUniformManufacturerOdishaRoute
   '/hotel-uniform-manufacturer-odisha': typeof HotelUniformManufacturerOdishaRoute
   '/industrial-uniform-manufacturer-odisha': typeof IndustrialUniformManufacturerOdishaRoute
   '/private-label-clothing-manufacturer-india': typeof PrivateLabelClothingManufacturerIndiaRoute
+  '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/school-uniform-manufacturer-odisha': typeof SchoolUniformManufacturerOdishaRoute
   '/security-uniform-manufacturer-odisha': typeof SecurityUniformManufacturerOdishaRoute
   '/t-shirt-manufacturer-odisha': typeof TShirtManufacturerOdishaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/bulk-uniform-supplier-odisha': typeof BulkUniformSupplierOdishaRoute
+  '/contact': typeof ContactRoute
   '/corporate-uniform-manufacturer-odisha': typeof CorporateUniformManufacturerOdishaRoute
   '/custom-clothing-manufacturer-odisha': typeof CustomClothingManufacturerOdishaRoute
+  '/gallery': typeof GalleryRoute
   '/hospital-uniform-manufacturer-odisha': typeof HospitalUniformManufacturerOdishaRoute
   '/hotel-uniform-manufacturer-odisha': typeof HotelUniformManufacturerOdishaRoute
   '/industrial-uniform-manufacturer-odisha': typeof IndustrialUniformManufacturerOdishaRoute
   '/private-label-clothing-manufacturer-india': typeof PrivateLabelClothingManufacturerIndiaRoute
+  '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/school-uniform-manufacturer-odisha': typeof SchoolUniformManufacturerOdishaRoute
   '/security-uniform-manufacturer-odisha': typeof SecurityUniformManufacturerOdishaRoute
   '/t-shirt-manufacturer-odisha': typeof TShirtManufacturerOdishaRoute
@@ -116,13 +156,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/bulk-uniform-supplier-odisha': typeof BulkUniformSupplierOdishaRoute
+  '/contact': typeof ContactRoute
   '/corporate-uniform-manufacturer-odisha': typeof CorporateUniformManufacturerOdishaRoute
   '/custom-clothing-manufacturer-odisha': typeof CustomClothingManufacturerOdishaRoute
+  '/gallery': typeof GalleryRoute
   '/hospital-uniform-manufacturer-odisha': typeof HospitalUniformManufacturerOdishaRoute
   '/hotel-uniform-manufacturer-odisha': typeof HotelUniformManufacturerOdishaRoute
   '/industrial-uniform-manufacturer-odisha': typeof IndustrialUniformManufacturerOdishaRoute
   '/private-label-clothing-manufacturer-india': typeof PrivateLabelClothingManufacturerIndiaRoute
+  '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/school-uniform-manufacturer-odisha': typeof SchoolUniformManufacturerOdishaRoute
   '/security-uniform-manufacturer-odisha': typeof SecurityUniformManufacturerOdishaRoute
   '/t-shirt-manufacturer-odisha': typeof TShirtManufacturerOdishaRoute
@@ -131,39 +176,54 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/bulk-uniform-supplier-odisha'
+    | '/contact'
     | '/corporate-uniform-manufacturer-odisha'
     | '/custom-clothing-manufacturer-odisha'
+    | '/gallery'
     | '/hospital-uniform-manufacturer-odisha'
     | '/hotel-uniform-manufacturer-odisha'
     | '/industrial-uniform-manufacturer-odisha'
     | '/private-label-clothing-manufacturer-india'
+    | '/process'
+    | '/products'
     | '/school-uniform-manufacturer-odisha'
     | '/security-uniform-manufacturer-odisha'
     | '/t-shirt-manufacturer-odisha'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/bulk-uniform-supplier-odisha'
+    | '/contact'
     | '/corporate-uniform-manufacturer-odisha'
     | '/custom-clothing-manufacturer-odisha'
+    | '/gallery'
     | '/hospital-uniform-manufacturer-odisha'
     | '/hotel-uniform-manufacturer-odisha'
     | '/industrial-uniform-manufacturer-odisha'
     | '/private-label-clothing-manufacturer-india'
+    | '/process'
+    | '/products'
     | '/school-uniform-manufacturer-odisha'
     | '/security-uniform-manufacturer-odisha'
     | '/t-shirt-manufacturer-odisha'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/bulk-uniform-supplier-odisha'
+    | '/contact'
     | '/corporate-uniform-manufacturer-odisha'
     | '/custom-clothing-manufacturer-odisha'
+    | '/gallery'
     | '/hospital-uniform-manufacturer-odisha'
     | '/hotel-uniform-manufacturer-odisha'
     | '/industrial-uniform-manufacturer-odisha'
     | '/private-label-clothing-manufacturer-india'
+    | '/process'
+    | '/products'
     | '/school-uniform-manufacturer-odisha'
     | '/security-uniform-manufacturer-odisha'
     | '/t-shirt-manufacturer-odisha'
@@ -171,13 +231,18 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BulkUniformSupplierOdishaRoute: typeof BulkUniformSupplierOdishaRoute
+  ContactRoute: typeof ContactRoute
   CorporateUniformManufacturerOdishaRoute: typeof CorporateUniformManufacturerOdishaRoute
   CustomClothingManufacturerOdishaRoute: typeof CustomClothingManufacturerOdishaRoute
+  GalleryRoute: typeof GalleryRoute
   HospitalUniformManufacturerOdishaRoute: typeof HospitalUniformManufacturerOdishaRoute
   HotelUniformManufacturerOdishaRoute: typeof HotelUniformManufacturerOdishaRoute
   IndustrialUniformManufacturerOdishaRoute: typeof IndustrialUniformManufacturerOdishaRoute
   PrivateLabelClothingManufacturerIndiaRoute: typeof PrivateLabelClothingManufacturerIndiaRoute
+  ProcessRoute: typeof ProcessRoute
+  ProductsRoute: typeof ProductsRoute
   SchoolUniformManufacturerOdishaRoute: typeof SchoolUniformManufacturerOdishaRoute
   SecurityUniformManufacturerOdishaRoute: typeof SecurityUniformManufacturerOdishaRoute
   TShirtManufacturerOdishaRoute: typeof TShirtManufacturerOdishaRoute
@@ -192,11 +257,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bulk-uniform-supplier-odisha': {
       id: '/bulk-uniform-supplier-odisha'
       path: '/bulk-uniform-supplier-odisha'
       fullPath: '/bulk-uniform-supplier-odisha'
       preLoaderRoute: typeof BulkUniformSupplierOdishaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/corporate-uniform-manufacturer-odisha': {
@@ -211,6 +290,13 @@ declare module '@tanstack/react-router' {
       path: '/custom-clothing-manufacturer-odisha'
       fullPath: '/custom-clothing-manufacturer-odisha'
       preLoaderRoute: typeof CustomClothingManufacturerOdishaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hospital-uniform-manufacturer-odisha': {
@@ -241,6 +327,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateLabelClothingManufacturerIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/process': {
+      id: '/process'
+      path: '/process'
+      fullPath: '/process'
+      preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/school-uniform-manufacturer-odisha': {
       id: '/school-uniform-manufacturer-odisha'
       path: '/school-uniform-manufacturer-odisha'
@@ -267,10 +367,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BulkUniformSupplierOdishaRoute: BulkUniformSupplierOdishaRoute,
+  ContactRoute: ContactRoute,
   CorporateUniformManufacturerOdishaRoute:
     CorporateUniformManufacturerOdishaRoute,
   CustomClothingManufacturerOdishaRoute: CustomClothingManufacturerOdishaRoute,
+  GalleryRoute: GalleryRoute,
   HospitalUniformManufacturerOdishaRoute:
     HospitalUniformManufacturerOdishaRoute,
   HotelUniformManufacturerOdishaRoute: HotelUniformManufacturerOdishaRoute,
@@ -278,6 +381,8 @@ const rootRouteChildren: RootRouteChildren = {
     IndustrialUniformManufacturerOdishaRoute,
   PrivateLabelClothingManufacturerIndiaRoute:
     PrivateLabelClothingManufacturerIndiaRoute,
+  ProcessRoute: ProcessRoute,
+  ProductsRoute: ProductsRoute,
   SchoolUniformManufacturerOdishaRoute: SchoolUniformManufacturerOdishaRoute,
   SecurityUniformManufacturerOdishaRoute:
     SecurityUniformManufacturerOdishaRoute,

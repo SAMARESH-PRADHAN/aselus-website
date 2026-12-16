@@ -4,7 +4,7 @@ import { AboutSection, BulkCallout, CapabilitiesSection, CollectionSection, Gall
 import { ContactSection } from "@/components/landing/contact-section";
 import { Hero } from "@/components/landing/hero";
 import { FloatingWhatsApp, SiteFooter, SiteNav, ScrollToTop } from "@/components/landing/site-nav";
-
+import { HomePage } from "@/components/landing/home-page";
 import { DEFAULT_SHARE_IMAGE, SITE_URL } from "@/data/seo-pages";
 import { company } from "@/config/company";
 
@@ -31,6 +31,50 @@ const localBusinessSchema = {
   },
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aselus Enterprise",
+  url: `${SITE_URL}/`,
+};
+
+const siteNavigationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    {
+      "@type": "SiteNavigationElement",
+      position: 1,
+      name: "About",
+      url: `${SITE_URL}/about`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 2,
+      name: "Process",
+      url: `${SITE_URL}/process`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 3,
+      name: "Products",
+      url: `${SITE_URL}/products`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 4,
+      name: "Gallery",
+      url: `${SITE_URL}/gallery`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 5,
+      name: "Contact",
+      url: `${SITE_URL}/contact`,
+    },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -52,79 +96,15 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify(localBusinessSchema),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(websiteSchema),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(siteNavigationSchema),
+      },
     ],
   }),
-  component: Index,
+  component: () => <HomePage />,
 });
-
-function Index() {
-  const cursorRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
-    revealItems.forEach((item) => observer.observe(item));
-
-    const cursor = cursorRef.current;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (cursor && finePointer) {
-      const onMove = (event: PointerEvent) => {
-        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-        cursor.classList.add("is-visible");
-        const target = event.target;
-        cursor.classList.toggle("is-active", target instanceof Element && Boolean(target.closest("a, button, [role='button']")));
-      };
-      const onLeave = () => cursor.classList.remove("is-visible");
-      window.addEventListener("pointermove", onMove, { passive: true });
-      document.addEventListener("pointerleave", onLeave);
-      return () => {
-        observer.disconnect();
-        window.removeEventListener("pointermove", onMove);
-        document.removeEventListener("pointerleave", onLeave);
-      };
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="site-shell">
-      <SiteNav />
-      <main id="main-content">
-        <Hero />
-        <section className="trust-strip page-gutter" aria-label="Aselus business strengths">
-          <div className="trust-grid">
-            <div className="trust-item reveal"><span className="trust-number">01</span><div><strong>Customization</strong><span>Designed around your requirements</span></div></div>
-            <div className="trust-item reveal reveal-delay-1"><span className="trust-number">02</span><div><strong>Small to bulk orders</strong><span>Flexible quantity support</span></div></div>
-            <div className="trust-item reveal reveal-delay-2"><span className="trust-number">03</span><div><strong>Multi-industry</strong><span>Uniform solutions across sectors</span></div></div>
-            <div className="trust-item reveal reveal-delay-3"><span className="trust-number">04</span><div><strong>Quality focused</strong><span>Built for professional use</span></div></div>
-          </div>
-        </section>
-        <AboutSection />
-        <LeadershipSection />
-        <ProcessSection />
-        <MissionSection />
-        <CapabilitiesSection />
-        <CollectionSection />
-        <IncartionSection />
-        {/* <WhyAselusSection /> */}
-        
-        
-        <GallerySection />
-        {/* <ProcessSection /> */}
-        <BulkCallout />
-        <ContactSection />
-      </main>
-      <SiteFooter />
-      <FloatingWhatsApp />
-      <ScrollToTop />
-      <span ref={cursorRef} className="custom-cursor" aria-hidden="true" />
-    </div>
-  );
-}

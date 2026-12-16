@@ -15,24 +15,15 @@ const categoryRouteMap: Record<string, string> = {
   tshirts: "/t-shirt-manufacturer-odisha",
 };
 
-// const links = [
-//   ["Home", "home"],
-//   ["About", "about"],
-//   ["Products", "products"],
-//   ["Incarnation", "incartion"],
-//   ["Mission & Vision", "mission"],
-//   ["Gallery", "gallery"],
-//   ["Contact", "contact"],
-// ] as const;
 const links = [
-  ["Home", "home"],
-  ["About", "about"],
-  ["Process", "process"],      // add id="process" on ProcessSection
-  ["Mission & Vision", "mission"],
-  ["Products", "products"],
-  ["Incarnation", "incartion"],
-  ["Gallery", "gallery"],
-  ["Contact", "contact"],
+  { label: "Home", id: "home", to: "/" },
+  { label: "About", id: "about", to: "/about" },
+  { label: "Process", id: "process", to: "/process" },
+  { label: "Mission & Vision", id: "mission", href: "/#mission" },
+  { label: "Products", id: "products", to: "/products" },
+  { label: "Incarnation", id: "incartion", href: "/#incartion" },
+  { label: "Gallery", id: "gallery", to: "/gallery" },
+  { label: "Contact", id: "contact", to: "/contact" },
 ] as const;
 
 export function SiteNav() {
@@ -44,8 +35,8 @@ export function SiteNav() {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const sections = links
-      .map(([, id]) => document.getElementById(id))
+        const sections = links
+      .map((item) => document.getElementById(item.id))
       .filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -81,18 +72,37 @@ export function SiteNav() {
             <small>ENTERPRISE PVT. LTD.</small>
           </span>
         </a>
-        <nav id="mobile-navigation" className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-          {links.map(([label, id]) => (
-            <a
-              key={id}
-              className={activeSection === id ? "is-active" : ""}
-              href={`/#${id}`}
-              aria-current={activeSection === id ? "location" : undefined}
-              onClick={closeMenu}
-            >
-              {label}
-            </a>
-          ))}
+               <nav id="mobile-navigation" className={`nav-links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          {links.map((item) =>
+            "to" in item ? (
+              <Link
+                key={item.id}
+                to={item.to}
+                className={activeSection === item.id ? "is-active" : ""}
+                aria-current={activeSection === item.id ? "location" : undefined}
+                onClick={() => {
+                  closeMenu();
+                  if (item.id === "home") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  } else {
+                    document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.id}
+                className={activeSection === item.id ? "is-active" : ""}
+                href={item.href}
+                aria-current={activeSection === item.id ? "location" : undefined}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </a>
+            ),
+          )}
           <a className="nav-store" href="/#incartion" onClick={closeMenu}>
             Explore Incarnation <ArrowUpRight size={14} aria-hidden="true" />
           </a>
@@ -190,12 +200,13 @@ export function SiteFooter() {
           <p>Customized apparel and professional uniform solutions, thoughtfully made for teams, businesses and institutions.</p>
         </div>
         <div className="footer-column">
-          <h2>Company</h2>
+          <h2>Explore Aselus</h2>
           <ul>
-            <li><a href="/#about">About</a></li>
-            <li><a href="/#mission">Mission &amp; Vision</a></li>
-            <li><a href="/#gallery">Gallery</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/process">Process</Link></li>
+            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/gallery">Gallery</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
         <div className="footer-column">
@@ -223,7 +234,7 @@ export function SiteFooter() {
             <li><Link to="/bulk-uniform-supplier-odisha">Bulk Uniform Supplier</Link></li>
             <li><Link to="/custom-clothing-manufacturer-odisha">Custom Clothing</Link></li>
             <li><Link to="/private-label-clothing-manufacturer-india">Private Label &amp; OEM</Link></li>
-            <li><a href="/#contact">Request a Quote</a></li>
+            <li><Link to="/contact">Request a Quote</Link></li>
           </ul>
         </div>
       </div>
