@@ -44,26 +44,28 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-
-// Old website URLs -> sections on the new landing page
+// Old website URLs -> new real routes (do NOT include /about, /process, /products, /gallery, /contact here)
 const LEGACY_REDIRECTS: Record<string, string> = {
-  "/company": "/#about",
-  "/about": "/#about",
-  "/brand": "/#incartion",
-  "/service": "/#products",
-  "/services": "/#products",
-  "/career": "/#contact",
-  "/careers": "/#contact",
-  "/contact": "/#contact",
-  "/contact-us": "/#contact",
+  "/company": "/about",
+  "/service": "/products",
+  "/services": "/products",
+  "/contact-us": "/contact",
+  "/contacts": "/contact",
   "/home": "/",
 };
+
+// Old pages that no longer exist at all (410 Gone tells Google to drop them from search results faster)
+const GONE_PATHS = new Set(["/brand", "/career", "/careers"]);
 
 function getLegacyRedirect(request: Request): Response | undefined {
   const path = new URL(request.url).pathname
     .toLowerCase()
     .replace(/\/+$/, "")
     .replace(/\.(php|html?|aspx)$/, "");
+
+  if (GONE_PATHS.has(path)) {
+    return new Response("Gone", { status: 410, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
 
   const target = LEGACY_REDIRECTS[path];
   if (!target) return undefined;
