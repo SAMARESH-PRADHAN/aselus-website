@@ -44,11 +44,41 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+
+// Old website URLs -> sections on the new landing page
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/company": "/#about",
+  "/about": "/#about",
+  "/brand": "/#incartion",
+  "/service": "/#products",
+  "/services": "/#products",
+  "/career": "/#contact",
+  "/careers": "/#contact",
+  "/contact": "/#contact",
+  "/contact-us": "/#contact",
+  "/home": "/",
+};
+
+function getLegacyRedirect(request: Request): Response | undefined {
+  const path = new URL(request.url).pathname
+    .toLowerCase()
+    .replace(/\/+$/, "")
+    .replace(/\.(php|html?|aspx)$/, "");
+
+  const target = LEGACY_REDIRECTS[path];
+  if (!target) return undefined;
+
+  return new Response(null, { status: 301, headers: { location: target } });
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+     const redirect = getLegacyRedirect(request);
+    if (redirect) return redirect;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
