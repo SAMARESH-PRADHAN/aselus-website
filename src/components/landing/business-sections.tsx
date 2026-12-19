@@ -510,6 +510,38 @@ const galleryItems: GalleryItem[] = [
     image: "/images/aselus-events-11.avif",
     alt: "Subhadra Behera and the Aselus team demonstrating uniforms to delegates at a trade exhibition",
   },
+  {
+    id: "e16",
+    title: "State Level MSME Trade Fair",
+    category: "Events",
+    group: "events",
+    image: "/images/aselus-events-12.avif",
+    alt: "Subhadra Behera and the Aselus team demonstrating uniforms to delegates at a trade exhibition",
+  },
+  {
+    id: "e17",
+    title: "State Level MSME Trade Fair",
+    category: "Events",
+    group: "events",
+    image: "/images/aselus-events-13.avif",
+    alt: "Subhadra Behera and the Aselus team demonstrating uniforms to delegates at a trade exhibition",
+  },
+  {
+    id: "e18",
+    title: "State Level MSME Trade Fair",
+    category: "Events",
+    group: "events",
+    image: "/images/aselus-events-14.avif",
+    alt: "Subhadra Behera and the Aselus team demonstrating uniforms to delegates at a trade exhibition",
+  },
+  {
+    id: "e19",
+    title: "State Level MSME Trade Fair",
+    category: "Events",
+    group: "events",
+    image: "/images/aselus-events-15.avif",
+    alt: "Subhadra Behera and the Aselus team demonstrating uniforms to delegates at a trade exhibition",
+  },
 ];
 
 export function AboutSection() {
